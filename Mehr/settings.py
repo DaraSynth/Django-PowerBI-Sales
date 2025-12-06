@@ -1,5 +1,4 @@
 
-
 import os
 from pathlib import Path
 import dj_database_url
@@ -53,7 +52,25 @@ MIDDLEWARE = [
 ROOT_URLCONF = 'Mehr.urls'
 WSGI_APPLICATION = 'Mehr.wsgi.application'
 
-# 5. تنظیمات دیتابیس (استفاده از dj_database_url)
+# 5. تنظیمات TEMPLATES (اصلاح خطا: این بخش برای کارکرد ادمین ضروری است)
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
+]
+
+
+# 6. تنظیمات دیتابیس (استفاده از dj_database_url)
 # اگر متغیر محیطی DATABASE_URL وجود دارد (در Render)، از PostgreSQL استفاده می شود
 if 'DATABASE_URL' in os.environ:
     DATABASES = {
@@ -78,7 +95,7 @@ USE_I18N = True
 USE_TZ = True
 
 
-# 6. تنظیمات Static files (برای پروداکشن)
+# 7. تنظیمات Static files (برای پروداکشن)
 STATIC_URL = '/static/'
 # مسیری که فایل های استاتیک در پروداکشن جمع آوری می شوند
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles') 
